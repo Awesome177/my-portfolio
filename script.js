@@ -1,6 +1,6 @@
-// ==========================================================
-// EDIT YOUR CONTENT HERE
-// Skills are displayed automatically from this JavaScript array.
+
+
+
 const skills = [
   "HTML & CSS",
   "JavaScript",
@@ -13,20 +13,20 @@ const skills = [
   "Technical team leadership"
 ];
 
-// Add, remove or edit projects here. Like counts are saved in this browser.
+
 const projects = [
   {
-    title: "AREX — Autonomous Logistics",
-    type: "01 / STARTUP CONCEPT",
-    description: "An early-stage idea exploring how autonomous aerial systems could improve the movement of goods, starting with practical logistics challenges in Ghana.",
-    tags: "Autonomous systems · Entrepreneurship",
+    title: "Xplora Bot - Autonomous bot to curb illegal mining",
+    type: "01 / Competition project",
+    description: "An autonomous robot designed to detect and report illegal mining activities in Ghana, developed as part of a team for the AIRTAD 2026.",
+    tags: "Autonomous systems · Sensors · Microcontrollers",
     likes: 0
   },
   {
     title: "PRESEC STEM Team",
     type: "02 / TEAM ACHIEVEMENT",
-    description: "Contributed to a student STEM team that won the 2025 Sci-Tech Fair Exhibition and placed first in the University of Nottingham Inter-School Engineering Competition in Ghana.",
-    tags: "Robotics · Teamwork",
+    description: "Led a student STEM team that won the 2025 Sci-Tech Fair Exhibition and placed first in the University of Nottingham Inter-School Engineering Competition in Ghana.",
+    tags: "STEM · Teamwork",
     likes: 0
   },
   {
@@ -45,7 +45,7 @@ const projects = [
   }
 ];
 
-// Render skill list from the array above.
+
 const skillsList = document.querySelector("#skills-list");
 skills.forEach((skill) => {
   const item = document.createElement("li");
@@ -53,7 +53,7 @@ skills.forEach((skill) => {
   skillsList.appendChild(item);
 });
 
-// Render project cards and attach a Like counter to each one.
+
 const projectsList = document.querySelector("#projects-list");
 projects.forEach((project, index) => {
   const card = document.createElement("article");
@@ -81,7 +81,7 @@ projects.forEach((project, index) => {
   likeButton.type = "button";
   likeButton.setAttribute("aria-pressed", "false");
 
-  // Keep each project's count in localStorage so it survives a refresh.
+ 
   const storageKey = `jojo-portfolio-likes-${index}`;
   let count = Number(localStorage.getItem(storageKey)) || project.likes;
 
@@ -102,7 +102,7 @@ projects.forEach((project, index) => {
   projectsList.appendChild(card);
 });
 
-// Theme toggle: remember the visitor's choice in this browser.
+
 const themeToggle = document.querySelector("#theme-toggle");
 const themeLabel = document.querySelector(".theme-label");
 const savedTheme = localStorage.getItem("jojo-portfolio-theme");
@@ -128,7 +128,7 @@ themeToggle.addEventListener("click", () => {
   }
 });
 
-// Contact form validation and Netlify Forms submission.
+// Contact form validation
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
 
@@ -136,7 +136,7 @@ contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   formStatus.textContent = "";
 
-  // Use the browser's built-in checks for required fields, email and minimum lengths.
+
   if (!contactForm.reportValidity()) return;
 
   const submitButton = contactForm.querySelector(".submit-button");
@@ -144,7 +144,7 @@ contactForm.addEventListener("submit", async (event) => {
   submitButton.textContent = "Sending…";
 
   try {
-    // Netlify detects the form from its HTML attributes and accepts this URL-encoded POST.
+   
     const formData = new FormData(contactForm);
     const body = new URLSearchParams(formData).toString();
 
@@ -158,7 +158,7 @@ contactForm.addEventListener("submit", async (event) => {
     contactForm.reset();
     formStatus.textContent = "Thanks for reaching out. Your message has been sent.";
   } catch (error) {
-    // On a local preview this may fail because Netlify's form endpoint is not active.
+   
     formStatus.textContent = "The form is ready, but message delivery works after Netlify deployment. Please email me directly for now.";
   } finally {
     submitButton.disabled = false;
@@ -166,5 +166,5 @@ contactForm.addEventListener("submit", async (event) => {
   }
 });
 
-// Keep the copyright year current.
+// copyright year
 document.querySelector("#current-year").textContent = new Date().getFullYear();
