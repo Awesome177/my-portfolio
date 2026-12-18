@@ -1,19 +1,8 @@
-/* ==========================================================
-   JOJO BEEDU ABOAGYE — PORTFOLIO
-   The design uses a quiet editorial grid inspired by the
-   reference images: warm white, charcoal, fine rules and blue.
-   ========================================================== */
 
-/* EDIT: FONT SETTINGS
-   This uses system fonts so the site works without loading a font.
-   To use Google Fonts, add its stylesheet link in index.html and
-   replace the font-family below (for example: "DM Sans", sans-serif).
-*/
 :root {
   --font-main: "Arial", "Helvetica Neue", sans-serif;
   --font-display: "Arial", "Helvetica Neue", sans-serif;
 
-  /* EDIT: COLOURS — adjust these values to change the whole theme. */
   --paper: #f4f3ef;
   --panel: #fbfaf7;
   --ink: #17191c;
@@ -196,7 +185,7 @@ h1 > span:first-of-type { color: var(--muted); }
 .section-heading-row h2 { margin: 0; }
 .section-heading-row p { max-width: 250px; margin: 0 0 5px; }
 
-/* SKILLS — populated from the JavaScript array. */
+
 .skills-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -213,7 +202,6 @@ h1 > span:first-of-type { color: var(--muted); }
 }
 .skills-list li::before { content: "↗"; color: var(--accent); margin-right: 10px; }
 
-/* PROJECTS — card layout and Like counter. */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
